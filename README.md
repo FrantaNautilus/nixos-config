@@ -81,3 +81,27 @@ local file `~/.config/git/identities.inc`. The personal setup provides
 `git id-gh-pro`, `git id-gh-anon`, `git id-gl-pers`, `git id-gl-uni`,
 `git id-show` and `git id-clear`. SSH client files remain device-local.
 Git author settings and SSH authentication are independent.
+
+## Rotfront archive disks
+
+The optional `archiveDrives` array in the private Rotfront profile lists
+internal SATA HDDs. Each entry has a `wwn` (the whole drive's ID including
+`0x`) and optionally a `uuid` (the filesystem UUID). Use lowercase hex.
+Leave the array absent to disable this feature. Only list independent
+data disks. Never include a system disk or an array member.
+
+Files can mount a matching WWN and UUID from the owner's active local
+session without a password. Other operations retain normal authorization.
+A WWN without a UUID only opts the disk out of desktop automount and
+enables standby. This feature adds no fstab entries or mount triggers.
+
+The archive-standby service samples kernel counters every 30 seconds.
+After 15 minutes continuously unmounted and idle it requests ATA standby
+once. A mount, held device or new block I/O resets the wait. The service
+does not impose a drive timer while mounted. Firmware settings and other
+programs can still affect power state. Stop the service before offline
+disk maintenance such as a long SMART self-test.
+
+Run `python3 -B tests/archive-standby.py` for synthetic checks. On the host,
+inspect `journalctl -b -u archive-standby` and check power state with
+`sudo hdparm -C /dev/disk/by-id/wwn-<wwn>` after the idle interval.
