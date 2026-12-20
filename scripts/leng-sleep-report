@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Read-only snapshot. Never initiate suspend or change the fan controller.
+set -euo pipefail
+
+printf 'Kernel %s\n' "$(uname -r)"
+for file in /sys/class/dmi/id/bios_version /sys/power/mem_sleep \
+  /sys/power/suspend_stats/{success,fail,last_hw_sleep,total_hw_sleep} \
+  /sys/bus/acpi/devices/PNP0C09*/status \
+  /run/fancontrol/chip/{temp1_input,pwm2,pwm3,fan2_input}; do
+  if [[ -r $file ]]; then
+    printf '%s = %s\n' "$file" "$(<"$file")"
+  fi
+done
+
+printf '\nLatest suspend in this boot\n'
+journalctl -k -b --no-pager -o short-iso \
+  -g 'PM: suspend (entry|exit)|amd_pmc|No handler for Region .ERAM|PEP_: failed' |
+  awk '/PM: suspend entry/ { cycle = "" }
+       /PM: suspend entry/ || cycle != "" { cycle = cycle $0 ORS }
+       END { if (cycle) printf "%s", cycle; else print "No suspend entry found" }'
+
+for file in /sys/kernel/debug/amd_pmc/{s0ix_stats,smu_fw_info}; do
+  if [[ -r $file ]]; then
+    printf '\n%s\n' "$file"
+    cat "$file"
+  else
+    printf '\n%s unavailable (requires root and debugfs)\n' "$file"
+  fi
+done

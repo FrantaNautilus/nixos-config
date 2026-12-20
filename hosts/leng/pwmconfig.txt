@@ -1,0 +1,15 @@
+# The service resolves this link by platform device and chip name at startup.
+INTERVAL=10
+DEVNAME=/run/fancontrol/chip=it8603
+FCTEMPS=/run/fancontrol/chip/pwm2=/run/fancontrol/chip/temp1_input /run/fancontrol/chip/pwm3=/run/fancontrol/chip/temp1_input
+
+# The GTR9 Pro reports only one tachometer. PWM3 follows the same temperature
+# curve without treating the unreported fan speed as a stall.
+FCFANS=/run/fancontrol/chip/pwm2=/run/fancontrol/chip/fan2_input
+
+MINTEMP=/run/fancontrol/chip/pwm2=45 /run/fancontrol/chip/pwm3=45
+MAXTEMP=/run/fancontrol/chip/pwm2=80 /run/fancontrol/chip/pwm3=80
+MINSTART=/run/fancontrol/chip/pwm2=60 /run/fancontrol/chip/pwm3=60
+MINSTOP=/run/fancontrol/chip/pwm2=0 /run/fancontrol/chip/pwm3=0
+MINPWM=/run/fancontrol/chip/pwm2=0 /run/fancontrol/chip/pwm3=0
+MAXPWM=/run/fancontrol/chip/pwm2=255 /run/fancontrol/chip/pwm3=255

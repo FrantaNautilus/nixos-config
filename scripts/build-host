@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Build a personalized system. Never activate or rewrite the public lock.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+host=${1:-$(hostname -s)}
+case "$host" in
+  leng|rotfront|vineta) ;;
+  *) echo "Unknown host $host" >&2; exit 1 ;;
+esac
+profile=${XDG_CONFIG_HOME:-$HOME/.config}/nixos-config/$host
+if ! jq -e --arg host "$host" '.host == $host' "$profile/profile.json" >/dev/null; then
+  echo "Missing or mismatched machine profile for $host" >&2
+  exit 1
+fi
+# Nix copies the entire path input into the store. Keep unrelated files out.
+shopt -s dotglob nullglob
+files=("$profile"/*)
+if [[ ${#files[@]} != 1 || -L "$profile/profile.json" ]]; then
+  echo "Use a dedicated profile directory containing only profile.json" >&2
+  exit 1
+fi
+args=(--override-input personal "path:$profile")
+if [[ $host == leng ]]; then
+  checkout=${HYLOM_CHECKOUT:-$HOME/Pers/lish}
+  ref=${HYLOM_REV:-$(jq -er .hylomRev "$profile/profile.json")}
+  rev=$(git -C "$checkout" rev-parse --verify --end-of-options "$ref^{commit}")
+  args+=(--override-input hylom "git+file://$checkout?rev=$rev")
+fi
+exec nix build --no-link --print-out-paths "${args[@]}" ".#nixosConfigurations.$host.config.system.build.toplevel"

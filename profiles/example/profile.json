@@ -1,0 +1,18 @@
+{
+  "host": null,
+  "timeZone": "UTC",
+  "extraLocaleSettings": {},
+  "qemuUsers": [
+    "userv"
+  ],
+  "userv": {
+    "userName": "userv",
+    "userFullName": "Local User",
+    "layoutsExtra": []
+  },
+  "disks": {
+    "root": "EXAMPLE-ROOT",
+    "boot": "EXAMPLE-BOOT",
+    "swap": "EXAMPLE-SWAP"
+  }
+}

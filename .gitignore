@@ -1,0 +1,10 @@
+# Nix build output links
+/result
+/result-*
+
+# Local lockfile backup
+/flake.lock.bak
+
+# New files need explicit encryption setup before being added.
+/private/*
+/secrets/*
