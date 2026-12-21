@@ -1,9 +1,5 @@
 {...}: {
-  nixos.modules.rocm = {
-    pkgs,
-    lib,
-    ...
-  }: let
+  nixos.modules.rocm = {pkgs, ...}: let
     rocmAllPackages = with pkgs.rocmPackages; [
       # Core ROCm
       rocm-runtime
@@ -96,7 +92,6 @@
       HIP_VISIBLE_DEVICES = "0"; # AMD iGPU only
       ROCM_VISIBLE_DEVICES = "0"; # Optional: ROCm equivalent for visibility
       ROCR_VISIBLE_DEVICES = "0";
-      LD_LIBRARY_PATH = lib.mkForce "/opt/rocm/lib:/run/opengl-driver/lib:/run/current-system/sw/share/nix-ld/lib";
       #HSA_OVERRIDE_GFX_VERSION = "11.0.0";       # Set GFX version override
       HSA_OVERRIDE_GFX_VERSION = "11.5.1"; # Set GFX version override
 

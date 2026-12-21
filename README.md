@@ -8,7 +8,7 @@ features. Hardware scans in `hosts/` take disk identifiers from a profile.
 | Output | Role | Hardware |
 | --- | --- | --- |
 | `leng` | Active desktop | Strix Halo, 128 GiB, GNOME |
-| `rotfront` | Migration candidate | Intel graphics, RTX 5090, GNOME |
+| `rotfront` | Active desktop | Intel graphics, RTX 5090, GNOME |
 | `vineta` | Archived reference, switching disabled | GA401QM, Plasma |
 
 ## Generic builds
@@ -46,6 +46,34 @@ The helper needs Bash, jq, Git and Nix. It prints the built system path without
 activation or changing the lock. A plain flake build uses the example again.
 Keep the input overrides when evaluating a personalized configuration.
 Review the [migration plan](MIGRATION-PLAN.md) before any deployment.
+
+## Python development
+
+Leng and Rotfront share Python 3.12, uv, nix-ld and envfs. Use a uv-managed
+interpreter for project environments so they can use upstream binary wheels.
+Keep dependency pins and the choice of GPU wheel in the project.
+
+```sh
+uv venv --managed-python --python 3.12
+uv pip install --only-binary=:all: numpy
+uv run --no-project python -c 'import numpy; print(numpy.__version__)'
+```
+
+For a project with a lockfile use `uv sync` and `uv run`. The system wrappers
+for `uv`, `python` and `python3` supply the compiler and library search path
+to their children. On Leng they expose ROCm under `/opt/rocm`. On Rotfront
+they set `CUDA_HOME` and nvcc search flags. The NVIDIA driver is available
+through nix-ld, leaving CUDA runtime selection to the installed wheels.
+Activating a venv puts its interpreter ahead of the system wrappers. Use
+`uv run` for builds that need the compiler and toolkit environment.
+
+After switching, start a fresh login session outside any venv. Run
+`bash tests/python-runtime.sh` to install a NumPy wheel in a temporary venv,
+compile a Python extension and check the GPU driver. On Rotfront this also
+compiles and links a CUDA kernel. Pass an absolute path to an existing
+PyTorch venv's Python to check direct GPU access and a matrix product via uv.
+The test uses Python 3.12.9 and NumPy 2.2.6. Set `UV_OFFLINE=1` if both are
+already cached.
 
 ## Leng cooling
 

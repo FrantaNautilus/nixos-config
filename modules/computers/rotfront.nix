@@ -9,6 +9,7 @@ in {
       config.nixos.modules.openai
       config.nixos.modules.archive-drives
       config.nixos.modules.rotfront-graphics
+      config.nixos.modules.python-cuda
       config.nixos.modules.rotfront-inference
       config.nixos.modules.rotfront-packages
       config.nixos.modules.rotfront-sharing
