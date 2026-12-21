@@ -11,7 +11,7 @@
       inputs.nixos-hardware.nixosModules.common-cpu-amd-zenpower
       inputs.nixos-hardware.nixosModules.common-pc-ssd
       inputs.ucodenix.nixosModules.default
-      config.nixos.modules.extra-caches
+      config.nixos.modules.leng-caches
       config.nixos.modules.base
       config.nixos.modules.gnome
       config.nixos.modules.openai

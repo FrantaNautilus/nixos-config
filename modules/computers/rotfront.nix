@@ -7,6 +7,7 @@ in {
       config.nixos.modules.base
       config.nixos.modules.gnome
       config.nixos.modules.openai
+      config.nixos.modules.development-caches
       config.nixos.modules.archive-drives
       config.nixos.modules.rotfront-graphics
       config.nixos.modules.python-cuda
