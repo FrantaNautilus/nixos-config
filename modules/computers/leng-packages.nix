@@ -131,8 +131,6 @@
       antigravity
       antigravity-ide
       antigravity-cli
-      llmAgents.codex
-      llmAgents.chatgpt # OpenAI desktop (ChatGPT & Codex)
       #openspec
       devcontainer
       wl-clipboard

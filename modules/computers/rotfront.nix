@@ -6,6 +6,7 @@ in {
       (import ../../hosts/rotfront/hardware-configuration.nix config.private.disks)
       config.nixos.modules.base
       config.nixos.modules.gnome
+      config.nixos.modules.openai
       config.nixos.modules.archive-drives
       config.nixos.modules.rotfront-graphics
       config.nixos.modules.rotfront-inference
