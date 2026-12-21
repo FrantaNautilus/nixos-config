@@ -4,9 +4,11 @@
     lib,
     ...
   }: let
-    toolkit = with pkgs; [
+    runtime = with pkgs; [
       cudaPackages.cudnn
       cudaPackages.libcutensor
+    ];
+    toolkit = with pkgs; [
       cudaPackages.libcublas
       cudaPackages.libcusparse
       cudaPackages.libcusolver
@@ -19,13 +21,13 @@
     ];
     cudaHome = pkgs.symlinkJoin {
       name = "cuda-development";
-      paths = toolkit ++ (map lib.getDev toolkit) ++ (map lib.getLib toolkit);
+      paths = toolkit ++ (map lib.getDev toolkit) ++ (map lib.getLib (toolkit ++ runtime));
     };
   in {
     imports = [config.nixos.modules.python];
     nixpkgs.config.cudaSupport = true;
     nixpkgs.config.cudnnSupport = true;
-    environment.systemPackages = toolkit;
+    environment.systemPackages = toolkit ++ runtime;
     # uv-managed interpreters also run directly via .venv/bin/python.
     environment.sessionVariables.NIX_LD_LIBRARY_PATH =
       lib.mkForce "/run/current-system/sw/share/nix-ld/lib:/run/opengl-driver/lib";
