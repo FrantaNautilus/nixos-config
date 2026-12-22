@@ -48,3 +48,9 @@
   push URL and every ref to be published. Never mirror the working repository.
 - Review the existing remote's other branches, tags and historic exposure
   separately. A new root cannot revoke credentials or erase copies elsewhere.
+
+## Deferred terminal maintenance
+
+- Rotfront lacks the `xterm-kitty` terminfo entry. Use Ghostty for SSH for
+  now. Later, install the entry and verify `infocmp xterm-kitty` and an
+  interactive `systemctl --failed` over SSH from Kitty.

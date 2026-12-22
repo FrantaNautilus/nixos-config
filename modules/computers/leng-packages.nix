@@ -5,15 +5,7 @@
     ...
   }: let
     miractl = inputs.miractl.defaultPackage.x86_64-linux;
-    llmAgents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
-    # Set to true to switch antigravity-cli from antigravity-nix to numtide/llm-agents.nix
-    useNumtideAntigravityCli = false;
-    antigravity = inputs.antigravity-nix.packages.x86_64-linux.default; # Base App
     antigravity-ide = inputs.antigravity-nix.packages.x86_64-linux.google-antigravity-ide; # IDE
-    antigravity-cli =
-      if useNumtideAntigravityCli
-      then llmAgents.antigravity-cli
-      else inputs.antigravity-nix.packages.x86_64-linux.google-antigravity-cli; # CLI
     openspec = inputs.openspec.packages.x86_64-linux.default;
 
     # 1. Source (Keep your FIXED hash here from the previous step)
@@ -128,14 +120,11 @@
       zed-editor
       #lmstudio
       #mcphost
-      antigravity
       antigravity-ide
-      antigravity-cli
       #openspec
       devcontainer
       wl-clipboard
       doublecmd
-      bubblewrap
     ];
   };
 }
