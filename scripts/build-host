@@ -25,5 +25,17 @@ if [[ $host == leng ]]; then
   ref=${HYLOM_REV:-$(jq -er .hylomRev "$profile/profile.json")}
   rev=$(git -C "$checkout" rev-parse --verify --end-of-options "$ref^{commit}")
   args+=(--override-input hylom "git+file://$checkout?rev=$rev")
+
+  # The scanner checkout can use SHA-256 Git, unsupported by Nix libgit2.
+  # Only committed files enter the snapshot. Never include the working tree.
+  ref=${KODAK_REV:-$(jq -r '.kodakRev // empty' "$profile/profile.json")}
+  if [[ -n $ref ]]; then
+    checkout=${KODAK_CHECKOUT:-$HOME/Pers/kodak-i2000-native}
+    rev=$(git -C "$checkout" rev-parse --verify --end-of-options "$ref^{commit}")
+    snapshot=$(mktemp -d)
+    trap 'rm -r -- "$snapshot"' EXIT
+    git -C "$checkout" archive "$rev" | tar -xC "$snapshot"
+    args+=(--override-input kodak "path:$snapshot")
+  fi
 fi
-exec nix build --no-link --print-out-paths "${args[@]}" ".#nixosConfigurations.$host.config.system.build.toplevel"
+nix build --no-link --print-out-paths "${args[@]}" ".#nixosConfigurations.$host.config.system.build.toplevel"

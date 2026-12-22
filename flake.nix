@@ -85,6 +85,7 @@
       url = "path:./profiles/example";
       flake = false;
     };
+    kodak.url = "path:./profiles/no-kodak";
     hylom = {
       url = "path:./profiles/no-hylom";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -1,19 +1,20 @@
 {inputs, ...}: {
   nixos.modules.kodak = {
-    # Enable SANE
+    lib,
+    pkgs,
+    ...
+  }: let
+    system = pkgs.stdenv.hostPlatform.system;
+  in {
     hardware.sane.enable = true;
-
-    # Add the custom driver as an extra backend
+    # NixOS installs extraBackends into the system profile and udev, then
+    # generates dll.d/nixos.conf from saneBackendNames. Use the complete
+    # package once so its CLI and integrations share the same backend.
     hardware.sane.extraBackends =
-      if inputs ? kodak
-      then [
-        inputs.kodak.outputs.packages.x86_64-linux.default
-      ]
-      else [];
-
-    # Modern kernels require udev rules for permissions
-    services.udev.extraRules = ''
-      ATTRS{idVendor}=="040a", ATTRS{idProduct}=="601d", MODE="0664", GROUP="scanner", ENV{libsane_matched}="yes"
-    '';
+      lib.optional (inputs.kodak ? packages)
+      (inputs.kodak.packages.${system}.default
+        // {
+          saneBackendNames = ["kodak_i2000"];
+        });
   };
 }

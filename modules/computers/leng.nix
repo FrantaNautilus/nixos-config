@@ -19,6 +19,7 @@
       config.nixos.modules.python-rocm
       config.nixos.modules.rea
       config.nixos.modules.hylom
+      config.nixos.modules.kodak
       config.users.userv.nixos
       config.nixos.modules.leng-system
       config.nixos.modules.leng-packages

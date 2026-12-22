@@ -52,8 +52,6 @@
       #SUBSYSTEM=="drm", KERNEL=="card*", DEVPATH=="*/${amdGpuPciPath}/drm/card*", TAG+="mutter-device-preferred-primary"
       SUBSYSTEM=="drm", KERNEL=="card*", DEVPATH=="${amdGpuFullDevPath}", TAG+="mutter-device-preferred-primary"
 
-      # Kodak i2800
-      ATTRS{idVendor}=="040a", ATTRS{idProduct}=="601e", MODE="0666", GROUP="scanner", ENV{libsane_matched}="yes"
     '';
 
     systemd.services.ModemManager.enable = false;
@@ -70,9 +68,6 @@
     services.acpid = {
       enable = true;
     };
-
-    # Enable SANE
-    hardware.sane.enable = true;
 
     services.ollama = {
       enable = false;

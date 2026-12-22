@@ -133,3 +133,24 @@ disk maintenance such as a long SMART self-test.
 Run `python3 -B tests/archive-standby.py` for synthetic checks. On the host,
 inspect `journalctl -b -u archive-standby` and check power state with
 `sudo hdparm -C /dev/disk/by-id/wwn-<wwn>` after the idle interval.
+
+## Optional Kodak i2800 driver on Leng
+
+Set `kodakRev` in the private Leng profile to the full commit ID from
+`git -C "$HOME/Pers/kodak-i2000-native" rev-parse HEAD`. The checkout must
+contain that commit. Use `KODAK_CHECKOUT` for another local path or
+`KODAK_REV` for a one-off revision. Without a pin or override the build
+keeps standard SANE and omits the private driver.
+
+`scripts/build-host leng` archives the committed tree into a temporary
+directory for Nix. This works with SHA-256 Git repositories and excludes
+untracked scans and build artifacts. Committed source is readable in the
+local Nix store. Keep credentials, scans and firmware outside the source.
+The driver searches `~/.local/share/kodak-i2000/firmware` at runtime.
+
+After switching, reconnect the scanner to refresh USB permissions.
+Run `kodak-scan probe`, `scanimage -L` and
+`scanimage -d kodak_i2000:usb -A` to check detection and options without
+feeding a page. Use `kodak-tui` for interactive scanning. The package
+also installs `kodak-paperless` and `kodak-mcp`. No delivery destination
+or background MCP service is configured here.

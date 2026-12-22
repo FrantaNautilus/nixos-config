@@ -693,6 +693,17 @@
         "type": "github"
       }
     },
+    "kodak": {
+      "locked": {
+        "path": "./profiles/no-kodak",
+        "type": "path"
+      },
+      "original": {
+        "path": "./profiles/no-kodak",
+        "type": "path"
+      },
+      "parent": []
+    },
     "linux-src": {
       "flake": false,
       "locked": {
@@ -1422,6 +1433,7 @@
         "home-manager": "home-manager_2",
         "hylom": "hylom",
         "import-tree": "import-tree",
+        "kodak": "kodak",
         "llm-agents": "llm-agents",
         "miractl": "miractl",
         "neomacs": "neomacs",
