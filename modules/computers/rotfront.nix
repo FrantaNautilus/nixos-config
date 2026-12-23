@@ -10,6 +10,7 @@ in {
       config.nixos.modules.antigravity
       config.nixos.modules.development-caches
       config.nixos.modules.archive-drives
+      config.nixos.modules.kodak
       config.nixos.modules.rotfront-graphics
       config.nixos.modules.python-cuda
       config.nixos.modules.rotfront-inference
@@ -23,7 +24,7 @@ in {
     boot.kernelParams = ["mitigations=off" "transparent_hugepage=always"];
     system.stateVersion = "25.05";
 
-    users.users.${userName}.extraGroups = ["samba"];
+    users.users.${userName}.extraGroups = ["samba" "scanner"];
     services.openssh = {
       enable = true;
       openFirewall = true;
