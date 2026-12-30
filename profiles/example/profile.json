@@ -1,0 +1,19 @@
+{
+  "host": null,
+  "timeZone": "UTC",
+  "extraLocaleSettings": {},
+  "sambaAllowedHosts": "127.0.0.1 localhost",
+  "qemuUsers": [
+    "user0"
+  ],
+  "user0": {
+    "userName": "user0",
+    "userFullName": "Local User",
+    "layoutsExtra": []
+  },
+  "disks": {
+    "root": "EXAMPLE-ROOT",
+    "boot": "EXAMPLE-BOOT",
+    "swap": "EXAMPLE-SWAP"
+  }
+}

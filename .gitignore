@@ -1,0 +1,11 @@
+# Nix build output links
+/result
+/result-*
+
+# Local lockfile backup
+/flake.lock.bak
+
+# Local-only files kept outside this public repository
+/private/*
+/secrets/*
+/denylist.txt
