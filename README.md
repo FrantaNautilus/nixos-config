@@ -22,12 +22,17 @@ Default builds use `profiles/example/profile.json` and the empty `profiles/no-ex
 
 ## Personalization
 
-Copy `profiles/example/profile.json` to `~/.config/nixos-config/<host>/profile.json` and fill in non-secret machine values (`host`, `timeZone`, `extraLocaleSettings`, `sambaAllowedHosts`, `qemuUsers`, `user0`, and disk UUIDs). Optional drive entries can be supplied via `archiveDrives`.
+Create a private wrapper flake that consumes this repository as an input and builds each host with `nixos-config.lib.mkHost`:
 
-Two ways to evaluate or deploy a personalized host:
+```nix
+nixos-config.lib.mkHost {
+  name = "<host>";
+  profile = builtins.fromJSON (builtins.readFile ./profiles/<host>/profile.json);
+  extraModules = [ ... ];
+}
+```
 
-1. **Private wrapper flake (recommended for daily use):** Consume this repository as an input and build each host with `nixos-config.lib.mkHost { name = "<host>"; profile = ...; extraModules = [ ... ]; }`. Standard `nix flake update && sudo nixos-rebuild boot` then resolves the configuration automatically from the machine hostname.
-2. **Override helper:** Run `scripts/build-host <host>` to print the built system path without activating or modifying `flake.lock`. If `~/.config/nixos-config/extras/flake.nix` (or `LOCAL_EXTRAS`) exists, it is passed as `--override-input localExtras`.
+Use `profiles/example/profile.json` as a schema template for non-secret machine values (`host`, `timeZone`, `extraLocaleSettings`, `sambaAllowedHosts`, `qemuUsers`, `user0`, disk UUIDs, and optional `archiveDrives`). For one-off overrides without a wrapper flake, pass `--override-input personal path:<dir>` (and optionally `--override-input localExtras path:<dir>`).
 
 ## Runtime configuration notes
 
