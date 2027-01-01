@@ -15,7 +15,7 @@ config=$3
 base=/sys/devices/platform/it87.2608/hwmon
 chip=$base/hwmon4
 mkdir -p "$chip"
-echo zenpower > "$chip/name"
+echo k10temp > "$chip/name"
 if "$pre"; then exit 1; fi
 echo it8603 > "$chip/name"
 if "$pre"; then exit 1; fi
@@ -26,7 +26,7 @@ for n in 2 3; do
   echo 2 > "$chip/pwm${n}_enable"
 done
 
-for sample in 35000:0 60000:109 81000:255; do
+for sample in 45000:0 65000:109 86000:255; do
   echo "${sample%:*}" > "$chip/temp1_input"
   "$pre"
   [[ /run/fancontrol/chip -ef "$chip" ]]

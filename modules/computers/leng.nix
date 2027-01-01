@@ -6,7 +6,6 @@ top: {
       ../../hosts/leng/hardware-configuration.nix
       top.config.nixos.modules.strix-halo-128
       top.config.nixos.modules.gtr9-fans
-      top.inputs.nixos-hardware.nixosModules.common-cpu-amd-zenpower
       top.inputs.nixos-hardware.nixosModules.common-pc-ssd
       top.inputs.ucodenix.nixosModules.default
       top.config.nixos.modules.leng-caches
