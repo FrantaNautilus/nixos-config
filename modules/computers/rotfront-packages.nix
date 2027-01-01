@@ -21,6 +21,7 @@
       sops
       ssh-to-age
       ffmpeg-full
+      himalaya
       llama-swap
     ];
   };
